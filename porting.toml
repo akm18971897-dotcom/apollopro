@@ -3,7 +3,7 @@ schema_version = 1
 [device]
 name = "apollopro"
 soc = "SM8250"
-os_profile = "ipados-26.5.2-23F84"
+os_profile = "ipados-17.7.11-21H461"
 summary = "Xiaomi Redmi K30S Ultra (apollo / apollopro, SM8250). Structure and shared support are in place; no hardware input has been read from the handset and no image has been built."
 
 [[area]]
@@ -13,11 +13,11 @@ components = ["ArmDTPlatform"]
 paths = ["board.toml", "feeds.toml", "configs/**", "dts/**", ".github/**", ".gitignore", "local.toml.example"]
 inputs = [
   "SoC support: UniXNU-sm8250-common at a6e7e36caab58f5b9a5625dbdb8da2bf290fa5cc (Kryo 585 topology, GICv3, 19.2 MHz timer, UFS/GPU/QUPv3 ranges, config fragment, two SMP patches).",
-  "OS support: the ipados-26.5.2-23F84 profile (XNU 10063.141.1; iPad7,1 donor, build 21H461, j120ap).",
+  "OS support: the ipados-17.7.11-21H461 profile (XNU 10063.141.1; iPad7,1 donor, build 21H461, j120ap).",
   "Board identity: Xiaomi Redmi K30S Ultra, Qualcomm SM8250 (kona), 8x Kryo 585, Adreno 650, 6.67-inch 1080x2400 AMOLED, FocalTech FT3518 touch, QCA6390 Wi-Fi.",
 ]
 configuration = [
-  "board.toml: name apollopro, soc SM8250, soc_source sm8250, os_profile ipados-26.5.2-23F84, kit apollopro.",
+  "board.toml: name apollopro, soc SM8250, soc_source sm8250, os_profile ipados-17.7.11-21H461, kit apollopro.",
   "Components: ArmDTPlatform, ArmCpu, SoftwareAES, XnuPrelink, DarwinBoot. The device list repeats the ARM64 profile entries because a device array replaces the inherited array.",
   "kernel.config_fragments: arch:configs/common.config, soc:configs/sm8250.config, os:configs/ipados.config. patch_series: arch, soc, os and device layers in that order.",
 ]
