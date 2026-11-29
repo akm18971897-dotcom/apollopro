@@ -76,7 +76,13 @@ SHIP_MODE = "FALSE"
 BUILDID_STRING = "apollopro-research"
 
 [payload]
-volume = "LMIPROESP"
+volume = "APOLLOESP"
+# Without kernel_args the kernel prints nothing past the unconditional
+# AppleImage4 lines, which is what the first real-hardware run looked like: the
+# screen stopped at "SecurityLock / App Log Flush" while the kernel was still
+# executing. -v debug=0x14e is the reference line from the alioth records
+# (DB_LOG|DB_KPRT|...), keepsyms=1 makes a panic name its function.
+kernel_args = ["-v", "serial=3", "debug=0x14e", "keepsyms=1"]
 # boot is 128 MiB on this handset (single slot; from fastboot getvar
 # partition-size:boot = 0x8000000). 64 MiB matches the 64 MiB the firmware
 # reserves at 0x93200000 for the ramdisk: 3 MiB firmware volume + device
