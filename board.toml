@@ -82,7 +82,6 @@ volume = "APOLLOESP"
 # screen stopped at "SecurityLock / App Log Flush" while the kernel was still
 # executing. -v debug=0x14e is the reference line from the alioth records
 # (DB_LOG|DB_KPRT|...), keepsyms=1 makes a panic name its function.
-kernel_args = ["-v", "serial=3", "debug=0x14e", "keepsyms=1"]
 # boot is 128 MiB on this handset (single slot; from fastboot getvar
 # partition-size:boot = 0x8000000). 64 MiB matches the 64 MiB the firmware
 # reserves at 0x93200000 for the ramdisk: 3 MiB firmware volume + device
@@ -90,7 +89,11 @@ kernel_args = ["-v", "serial=3", "debug=0x14e", "keepsyms=1"]
 size_mib = 86
 loader = "firmware"
 title = "Redmi K30S Ultra"
-kernel_args = ["-v", "serial=3", "boot-progress=2"]
+# -v serial=3 were already here; debug=0x14e adds the kernel-debug mask the
+# alioth records use, keepsyms=1 names the function in a panic, and
+# boot-progress=2 is kept even though its patch is dropped (unknown arguments
+# are ignored) so the line stays comparable with the reference boards.
+kernel_args = ["-v", "serial=3", "debug=0x14e", "keepsyms=1", "boot-progress=2"]
 # entry_probe_reset_delay is deliberately absent: the probe resets the phone a
 # few seconds into the kernel, which would hide any later stage.
 # panic_screen is off: its entry-probe patch stalls the kernel before the MMU
