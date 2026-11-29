@@ -4,7 +4,7 @@ schema_version = 2
 name = "apollopro"
 soc = "SM8250"
 soc_source = "sm8250"
-os_profile = "ipados-17.7.11-21H461"
+os_profile = "ipados-26.5.2-23F84"
 description = "Xiaomi Redmi K30S Ultra (apollopro, SM8250)"
 kit = "apollopro"
 
