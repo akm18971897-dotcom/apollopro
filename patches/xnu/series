@@ -3,6 +3,6 @@ lmipro-platform-pmgr.patch
 # The OS profile's own zzz-boot-progress.patch is dropped by overlay/scripts/adapt.py
 # because its bsd_init.c hunk no longer matches xnu-12377. This copy keeps every
 # other hunk (arm_init, startup, video_console, serial_console, pe_kprintf,
-# kern_exec, sleh, kern_exit and the new boot_progress.h), so the kernel draws its
-# progress on the framebuffer and the next boot shows where it stops.
-boot-progress-apollo.patch
+# kern_exec, sleh, kern_exit and the new boot_progress.h) and keeps the zzz-
+# prefix so it still applies last, after native-smp-secondary and friends.
+zzz-boot-progress-apollo.patch
