@@ -33,3 +33,9 @@ CONFIG_XNU_BOOT_PROGRESS=y
 #   Undefined symbols for architecture arm64: "_mockfs_mountroot"
 # fuxi's records state the OS fragment sets exactly this for a mockfs root.
 CONFIG_XNU_SOURCE_MOCKFS=y
+
+# xnu's bsd/conf/files marks the three mockfs objects "optional mockfs", so the
+# generated kernel config needs the option itself. CONFIG_XNU_SOURCE_MOCKFS
+# only builds the fixture archive; it does not compile mockfs_vfsops.c, which is
+# where mockfs_mountroot/mockfs_vfsops/mockfs_vnodeop_descp live.
+CONFIG_MOCKFS=y
