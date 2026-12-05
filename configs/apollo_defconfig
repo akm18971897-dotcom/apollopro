@@ -19,3 +19,9 @@ CONFIG_XNU_DT_PANIC_REGION=y
 # PMGR needs the two-stage reference build (flag-off candidate -> audit ->
 # rebuild); without overlay/diagnostics it cannot produce its archive.
 # CONFIG_XNU_SHENG_PMGR is not set
+
+# Draw kernel progress on the framebuffer. Without this the boot_progress.h
+# macros collapse to ((void)0) and every probe - including the patch's own
+# calls in arm_init.c/startup.c - is compiled away, which is why the kernel
+# looked silent no matter what we inserted.
+CONFIG_XNU_BOOT_PROGRESS=y
