@@ -59,8 +59,8 @@
 
         // "Display Reserved": the framebuffer the bootloader leaves behind and the
         // region the apollo UEFI port reports at 0x9c000000.
-        framebuffer: framebuffer@90000000 {
-            reg = <0x0 0x90000000 0x0 0x2400000>;
+        framebuffer: framebuffer@9c000000 {
+            reg = <0x0 0x9c000000 0x0 0x2400000>;
             label = "cont_splash_region";
             no-map;
         };
