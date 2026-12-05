@@ -20,22 +20,3 @@ CONFIG_XNU_DT_PANIC_REGION=y
 # rebuild); without overlay/diagnostics it cannot produce its archive.
 # CONFIG_XNU_SHENG_PMGR is not set
 
-# Draw kernel progress on the framebuffer. Without this the boot_progress.h
-# macros collapse to ((void)0) and every probe - including the patch's own
-# calls in arm_init.c/startup.c - is compiled away, which is why the kernel
-# looked silent no matter what we inserted.
-CONFIG_XNU_BOOT_PROGRESS=y
-
-# boot_progress writes through a root filesystem; without UFS on this board the
-# only one available is xnu's own mockfs, which is a source-built component.
-# Leaving it off makes vfs_conf.o reference mockfs_mountroot/mockfs_vfsops that
-# nothing defines:
-#   Undefined symbols for architecture arm64: "_mockfs_mountroot"
-# fuxi's records state the OS fragment sets exactly this for a mockfs root.
-CONFIG_XNU_SOURCE_MOCKFS=y
-
-# xnu's bsd/conf/files marks the three mockfs objects "optional mockfs", so the
-# generated kernel config needs the option itself. CONFIG_XNU_SOURCE_MOCKFS
-# only builds the fixture archive; it does not compile mockfs_vfsops.c, which is
-# where mockfs_mountroot/mockfs_vfsops/mockfs_vnodeop_descp live.
-CONFIG_MOCKFS=y
