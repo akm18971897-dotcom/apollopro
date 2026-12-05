@@ -25,3 +25,11 @@ CONFIG_XNU_DT_PANIC_REGION=y
 # calls in arm_init.c/startup.c - is compiled away, which is why the kernel
 # looked silent no matter what we inserted.
 CONFIG_XNU_BOOT_PROGRESS=y
+
+# boot_progress writes through a root filesystem; without UFS on this board the
+# only one available is xnu's own mockfs, which is a source-built component.
+# Leaving it off makes vfs_conf.o reference mockfs_mountroot/mockfs_vfsops that
+# nothing defines:
+#   Undefined symbols for architecture arm64: "_mockfs_mountroot"
+# fuxi's records state the OS fragment sets exactly this for a mockfs root.
+CONFIG_XNU_SOURCE_MOCKFS=y
